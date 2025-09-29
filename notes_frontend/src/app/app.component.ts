@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SupabaseService } from './core/supabase.service';
+import { AuthComponent } from './components/auth/auth.component';
+import { MainLayoutComponent } from './layout/main-layout.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, AuthComponent, MainLayoutComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'notes_frontend is being generated';
+  constructor(public sb: SupabaseService) {}
+
+  readonly isAuthed = computed(() => !!this.sb.user());
 }

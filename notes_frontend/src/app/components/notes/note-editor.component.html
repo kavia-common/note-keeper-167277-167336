@@ -1,0 +1,16 @@
+<div class="content">
+  <div class="toolbar" style="justify-content: space-between; margin-bottom: 10px;">
+    <div style="display:flex; gap:8px; align-items:center;">
+      <input class="input" style="min-width: 320px;" placeholder="Note title" [value]="title()" (input)="title.set($any($event.target).value)" />
+      <input class="input" style="width: 200px;" placeholder="Folder (optional)" [value]="folder() || ''" (input)="folder.set($any($event.target).value)" />
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-secondary" [disabled]="!dirty() || saving" (click)="trySave()">Save</button>
+      <button class="btn btn-ghost" [disabled]="!note" (click)="tryDelete()">Delete</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 12px;">
+    <textarea class="textarea" placeholder="Start typing your note..." [value]="content()" (input)="content.set($any($event.target).value)"></textarea>
+  </div>
+</div>

@@ -1,3 +1,8 @@
-<div class="container">
-  <h1>{{ title }}</h1>
+<div class="app-shell">
+  <ng-container *ngIf="isAuthed(); else auth">
+    <app-main-layout />
+  </ng-container>
+  <ng-template #auth>
+    <app-auth />
+  </ng-template>
 </div>

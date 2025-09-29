@@ -1,0 +1,25 @@
+<div class="sidebar">
+  <div class="toolbar" style="justify-content: space-between; margin-bottom: 10px;">
+    <input class="input" placeholder="Search notes..." [value]="search()" (input)="search.set($any($event.target).value)" />
+    <button class="btn btn-primary" (click)="createNote.emit()">New</button>
+  </div>
+
+  <div class="folders card" style="padding: 10px; margin-bottom: 10px;">
+    <div class="folder" [class.active]="activeFolder === null" (click)="onFolderClick(null)">
+      <span>All Notes</span>
+    </div>
+    <div class="folder" *ngFor="let f of folders" [class.active]="activeFolder === f" (click)="onFolderClick(f)">
+      <span>📁 {{ f }}</span>
+    </div>
+  </div>
+
+  <div class="note-list">
+    <div class="note-item" *ngFor="let n of filteredNotes()" [class.active]="activeNoteId === n.id" (click)="selectNote.emit(n)">
+      <div style="display:flex; flex-direction: column; gap: 4px;">
+        <strong>{{ n.title || 'Untitled' }}</strong>
+        <div class="note-meta">{{ n.updated_at | date:'short' }}</div>
+      </div>
+      <div class="note-meta">{{ (n.content || '').slice(0, 50) }}</div>
+    </div>
+  </div>
+</div>

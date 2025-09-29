@@ -1,0 +1,38 @@
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div class="brand">
+      <div class="logo">🗒️</div>
+      <div>
+        <h2>Note Keeper</h2>
+        <p class="subtitle">Ocean Professional</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" [class.active]="mode() === 'signin'" (click)="mode.set('signin')">Sign in</button>
+      <button class="tab" [class.active]="mode() === 'signup'" (click)="mode.set('signup')">Sign up</button>
+    </div>
+
+    <form (ngSubmit)="submit(); $event.preventDefault()">
+      <label>Email</label>
+      <input class="input" type="email" [value]="email()" (input)="email.set($any($event.target).value)" placeholder="you@example.com" required />
+
+      <label>Password</label>
+      <input class="input" type="password" [value]="password()" (input)="password.set($any($event.target).value)" placeholder="••••••••" required />
+
+      <button class="btn btn-primary w-full" [disabled]="sb.loading()"> {{ mode() === 'signin' ? 'Sign in' : 'Create account' }} </button>
+    </form>
+
+    <div class="helper">
+      <span *ngIf="mode() === 'signin'">No account?</span>
+      <span *ngIf="mode() === 'signup'">Already have an account?</span>
+      <button class="btn btn-ghost" (click)="switchMode()">
+        {{ mode() === 'signin' ? 'Sign up' : 'Sign in' }}
+      </button>
+    </div>
+
+    <div class="loading" *ngIf="sb.loading()"><span class="spinner"></span> Processing...</div>
+    <div class="alert" *ngIf="sb.error()">{{ sb.error() }}</div>
+    <div class="success" *ngIf="message()">{{ message() }}</div>
+  </div>
+</div>

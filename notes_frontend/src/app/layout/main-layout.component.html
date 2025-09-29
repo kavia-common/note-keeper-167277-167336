@@ -1,0 +1,33 @@
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-badge">🗒️</div>
+      <strong>Note Keeper</strong>
+      <span class="badge">Ocean</span>
+    </div>
+    <div class="nav-actions">
+      <div class="loading" *ngIf="sb.loading()"><span class="spinner"></span> Loading...</div>
+      <div class="alert" *ngIf="sb.error()">{{ sb.error() }}</div>
+      <button class="btn btn-ghost" (click)="signOut()">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <app-notes-list
+    [folders]="folders()"
+    [notes]="notes()"
+    [activeNoteId]="activeNote()?.id || null"
+    [activeFolder]="activeFolder()"
+    (folderChange)="onFolderChange($event)"
+    (selectNote)="onSelectNote($event)"
+    (createNote)="onCreateNote()"
+  ></app-notes-list>
+
+  <app-note-editor
+    [note]="activeNote()"
+    [saving]="sb.loading()"
+    (save)="onSaveNote($event)"
+    (delete)="onDeleteNote()"
+  ></app-note-editor>
+</div>

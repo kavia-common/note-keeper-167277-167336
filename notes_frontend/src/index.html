@@ -2,10 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Angular</title>
+  <title>Note Keeper • Ocean Professional</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563EB">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    body { margin:0; }
+  </style>
+  <script>
+    // Expose environment variables to the browser at runtime if present
+    (function () {
+      try {
+        if (typeof window !== 'undefined') {
+          window['NG_APP_SUPABASE_URL'] = window['NG_APP_SUPABASE_URL'] || (typeof process !== 'undefined' ? process.env?.NG_APP_SUPABASE_URL : undefined);
+          window['NG_APP_SUPABASE_KEY'] = window['NG_APP_SUPABASE_KEY'] || (typeof process !== 'undefined' ? process.env?.NG_APP_SUPABASE_KEY : undefined);
+        }
+      } catch {}
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
